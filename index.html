@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,63 +6,115 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="ZAYYANmart Marketplace Online Serba Ada. Belanja mudah, aman dan terpercaya.">
 <title>ZAYYANmart - Marketplace Online</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
 header{background:#111827;color:white;padding:15px;position:sticky;top:0;z-index:10}
 .nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.logo{font-size:25px;font-weight:bold}.logo span{color:#facc15}
-.cart-btn,.btn,.add{background:#16a34a;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
-.cart-btn{padding:11px 14px}.hero{background:linear-gradient(120deg,#111827,#2563eb);color:white;text-align:center;padding:50px 15px}
-.hero h1{font-size:32px;margin:0 0 15px}.hero p{line-height:1.7}.btn{display:inline-block;padding:13px 20px;text-decoration:none}
-.container{max-width:1100px;margin:auto;padding:20px 15px}.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:9px;font-size:15px;margin:12px 0}
-.categories{display:flex;gap:9px;overflow-x:auto;padding:10px 0 18px}.cat{border:1px solid #ddd;background:white;padding:10px 16px;border-radius:25px;white-space:nowrap;cursor:pointer}
-.cat.active{background:#111827;color:white}.products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0001}.photo{height:135px;background:#e5e7eb;display:flex;align-items:center;justify-content:center;font-size:55px;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}.info{padding:12px}.info h3{font-size:15px;margin:8px 0}
-.price{font-weight:bold;color:#dc2626;margin:10px 0}.small{font-size:12px;color:#777;line-height:1.5}
-.add{width:100%;padding:11px}.add:disabled{background:#9ca3af;cursor:not-allowed}
-.cartbox,.adminbox{background:white;padding:17px;border-radius:12px;margin-top:25px}.cartitem{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:12px 0;font-size:14px}
-.qty{white-space:nowrap}.qty button{padding:5px 10px;cursor:pointer}.total{text-align:right;font-size:20px;font-weight:bold;margin:20px 0}
-.customer,.field{width:100%;padding:13px;border:1px solid #ddd;border-radius:7px;margin:7px 0 13px;font:inherit}
-footer{background:#111827;color:white;text-align:center;padding:25px;margin-top:35px}.empty{text-align:center;padding:20px;color:#777;grid-column:1/-1}
-.adminbox{border:2px solid #d1d5db}.admin-note{background:#fff7ed;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}
-.admin-actions{display:flex;flex-wrap:wrap;gap:8px}.secondary{background:#334155;color:white;border:0;border-radius:8px;padding:11px;cursor:pointer;font-weight:bold}
-.danger{background:#dc2626;color:white;border:0;border-radius:8px;padding:8px;cursor:pointer}
-.product-row{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #eee;padding:10px 0;font-size:14px}
-@media(min-width:650px){.products{grid-template-columns:repeat(4,1fr)}.photo{height:170px}.hero h1{font-size:42px}}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#facc15}
+button,a{cursor:pointer}
+.cart-btn,.btn,.add{background:#16a34a;color:white;border:0;border-radius:8px;font-weight:bold}
+.cart-btn{padding:11px 14px}
+.hero{background:linear-gradient(120deg,#111827,#2563eb);color:white;text-align:center;padding:48px 15px}
+.hero h1{font-size:32px;margin:0 0 15px}
+.hero p{line-height:1.7}
+.btn{display:inline-block;padding:13px 20px;text-decoration:none}
+.container{max-width:1100px;margin:auto;padding:20px 15px}
+.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:9px;font-size:15px;margin:12px 0}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:10px 0 18px}
+.cat{border:1px solid #ddd;background:white;padding:10px 16px;border-radius:25px;white-space:nowrap}
+.cat.active{background:#111827;color:white}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0001}
+.photo{height:140px;background:#e5e7eb;display:flex;align-items:center;justify-content:center;font-size:55px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.info{padding:12px}
+.info h3{font-size:15px;margin:8px 0}
+.price{font-weight:bold;color:#dc2626;margin:10px 0}
+.small{font-size:12px;color:#777;line-height:1.5}
+.add{width:100%;padding:11px}
+.add:disabled{background:#9ca3af}
+.cartbox{background:white;padding:17px;border-radius:12px;margin-top:25px}
+.cartitem{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:12px 0;font-size:14px}
+.qty{white-space:nowrap}
+.qty button{padding:6px 10px}
+.total{text-align:right;font-size:20px;font-weight:bold;margin:20px 0}
+.customer{width:100%;padding:13px;border:1px solid #ddd;border-radius:7px;margin:7px 0 13px;font:inherit}
+.empty{text-align:center;padding:20px;color:#777;grid-column:1/-1}
+footer{background:#111827;color:white;text-align:center;padding:25px;margin-top:35px}
+@media(min-width:650px){
+.products{grid-template-columns:repeat(4,1fr)}
+.photo{height:170px}
+.hero h1{font-size:42px}
+}
 </style>
 </head>
-<body>
-<header><div class="nav"><div class="logo">ZAYYAN<span>mart</span></div>
-<button class="cart-btn" onclick="document.getElementById('keranjang').scrollIntoView({behavior:'smooth'})">🛒 Keranjang (<span id="jumlah">0</span>)</button></div></header>
-<section class="hero"><h1>Selamat Datang di ZAYYANmart!</h1><p>Marketplace Online Serba Ada<br>Belanja Mudah • Aman • Terpercaya</p><a href="#produk" class="btn">BELANJA SEKARANG</a></section>
-<main class="container">
-<section id="produk"><h2>🛍️ Katalog Produk</h2><input class="search" id="search" placeholder="🔍 Cari produk yang Anda inginkan..." oninput="render()"><div class="categories" id="kategori"></div><div class="products" id="daftar"></div></section>
-<section class="cartbox" id="keranjang"><h2>🛒 Keranjang Belanja</h2><div id="isiKeranjang">Keranjang masih kosong.</div><div class="total" id="total">Total: Rp0</div>
-<h3>Data Pembeli</h3><input class="customer" id="nama" placeholder="Nama lengkap"><input class="customer" id="telepon" type="tel" placeholder="Nomor HP / WhatsApp">
-<textarea class="customer" id="alamat" rows="3" placeholder="Alamat lengkap pengiriman"></textarea><textarea class="customer" id="catatan" rows="2" placeholder="Catatan tambahan (opsional)"></textarea>
-<button class="btn" style="width:100%" onclick="pesanWA()">PESAN SEKARANG VIA WHATSAPP</button><p class="small">Harga ongkir, stok dan pembayaran akan dikonfirmasi admin.</p></section>
-<section style="margin-top:30px"><h2>📞 Hubungi Admin</h2><p>Butuh bantuan mengenai produk dan pesanan?</p><a class="btn" id="kontak" href="#" target="_blank" rel="noopener">CHAT WHATSAPP ADMIN</a></section>
 
-<section class="adminbox" id="admin">
-<h2>🔧 Pengelolaan Produk (Admin)</h2>
-<p class="admin-note"><b>Catatan keamanan:</b> Panel ini adalah alat bantu di browser, bukan sistem login aman. Jangan masukkan password GitHub atau data rahasia. Perubahan produk belum otomatis tampil di pelanggan sampai Anda mengunduh file website terbaru lalu mengganti <code>index.html</code> di GitHub.</p>
-<h3 id="formTitle">Tambah Produk</h3>
-<input class="field" id="pNama" placeholder="Nama barang">
-<input class="field" id="pHarga" type="number" min="0" placeholder="Harga (contoh: 50000)">
-<input class="field" id="pKategori" placeholder="Kategori (contoh: Elektronik)">
-<input class="field" id="pStok" type="number" min="0" placeholder="Stok barang">
-<input class="field" id="pEmoji" maxlength="8" placeholder="Emoji (contoh: 📦)">
-<input class="field" id="pFoto" type="url" placeholder="URL foto produk (opsional, harus alamat gambar publik)">
-<div class="admin-actions"><button class="btn" onclick="simpanProduk()">Simpan Produk</button><button class="secondary" onclick="resetForm()">Bersihkan Form</button><button class="secondary" onclick="unduhWebsite()">⬇ Download Website Terbaru</button></div>
-<h3>Daftar produk yang dikelola</h3><div id="adminList"></div>
-<p class="small">Tips: gunakan alamat foto publik yang berakhiran .jpg, .png atau .webp. Jangan gunakan foto yang tersimpan hanya di galeri HP karena pelanggan tidak dapat membukanya.</p>
+<body>
+
+<header>
+<div class="nav">
+<div class="logo">ZAYYAN<span>mart</span></div>
+<button class="cart-btn" onclick="document.getElementById('keranjang').scrollIntoView({behavior:'smooth'})">
+🛒 Keranjang (<span id="jumlah">0</span>)
+</button>
+</div>
+</header>
+
+<section class="hero">
+<h1>Selamat Datang di ZAYYANmart!</h1>
+<p>Marketplace Online Serba Ada<br>
+Belanja Mudah • Aman • Terpercaya</p>
+<a href="#produk" class="btn">BELANJA SEKARANG</a>
 </section>
+
+<main class="container">
+
+<section id="produk">
+<h2>🛍️ Katalog Produk</h2>
+<input class="search" id="search" placeholder="🔍 Cari produk yang Anda inginkan..." oninput="render()">
+<div class="categories" id="kategori"></div>
+<div class="products" id="daftar"></div>
+</section>
+
+<section class="cartbox" id="keranjang">
+<h2>🛒 Keranjang Belanja</h2>
+<div id="isiKeranjang">Keranjang masih kosong.</div>
+<div class="total" id="total">Total: Rp0</div>
+
+<h3>Data Pembeli</h3>
+<input class="customer" id="nama" placeholder="Nama lengkap">
+<input class="customer" id="telepon" type="tel" placeholder="Nomor HP / WhatsApp">
+<textarea class="customer" id="alamat" rows="3" placeholder="Alamat lengkap pengiriman"></textarea>
+<textarea class="customer" id="catatan" rows="2" placeholder="Catatan tambahan (opsional)"></textarea>
+
+<button class="btn" style="width:100%" onclick="pesanWA()">
+PESAN SEKARANG VIA WHATSAPP
+</button>
+<p class="small">Harga ongkir, stok dan pembayaran akan dikonfirmasi admin.</p>
+</section>
+
+<section style="margin-top:30px">
+<h2>📞 Hubungi Admin</h2>
+<p>Butuh bantuan mengenai produk dan pesanan?</p>
+<a class="btn" id="kontak" target="_blank" rel="noopener">CHAT WHATSAPP ADMIN</a>
+</section>
+
 </main>
-<footer><h2>ZAYYANmart</h2><p>Marketplace Online Serba Ada</p><p>Belanja Mudah • Aman • Terpercaya</p><p>© 2026 ZAYYANmart</p></footer>
+
+<footer>
+<h2>ZAYYANmart</h2>
+<p>Marketplace Online Serba Ada</p>
+<p>Belanja Mudah • Aman • Terpercaya</p>
+<p>© 2026 ZAYYANmart</p>
+</footer>
+
 <script>
-const NOMOR_WA = "62813581971419";
-let produk = [
+const NOMOR_WA="62813581971419";
+
+let produk=[
 {id:1,nama:"Smartphone",harga:1500000,kategori:"Elektronik",emoji:"📱",stok:5,foto:""},
 {id:2,nama:"Headset Bluetooth",harga:75000,kategori:"Elektronik",emoji:"🎧",stok:10,foto:""},
 {id:3,nama:"Charger HP",harga:35000,kategori:"Elektronik",emoji:"🔌",stok:10,foto:""},
@@ -75,47 +128,163 @@ let produk = [
 {id:11,nama:"Perlengkapan Rumah",harga:55000,kategori:"Rumah Tangga",emoji:"🏠",stok:10,foto:""},
 {id:12,nama:"Jam Tangan",harga:85000,kategori:"Aksesori",emoji:"⌚",stok:10,foto:""}
 ];
-let keranjang = {}, aktif = "Semua", editId = null;
-const rupiah = n => "Rp"+Number(n||0).toLocaleString("id-ID");
-function renderKategori(){const cats=["Semua",...new Set(produk.map(p=>p.kategori))];document.getElementById("kategori").innerHTML=cats.map(k=>`<button class="cat ${aktif===k?'active':''}" onclick="pilih(${JSON.stringify(k)})">${esc(k)}</button>`).join("")}
-function pilih(k){aktif=k;render()}
+
+let keranjang={};
+let aktif="Semua";
+
+const rupiah=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function renderKategori(){
+let cats=["Semua",...new Set(produk.map(p=>p.kategori))];
+document.getElementById("kategori").innerHTML=cats.map(k=>
+`<button class="cat ${aktif===k?'active':''}" onclick="pilih(${JSON.stringify(k)})">${esc(k)}</button>`
+).join("");
+}
+
+function pilih(k){
+aktif=k;
+render();
+}
+
 function render(){
-renderKategori();let q=document.getElementById("search").value.toLowerCase();
-let data=produk.filter(p=>(aktif==="Semua"||p.kategori===aktif)&&p.nama.toLowerCase().includes(q));
-document.getElementById("daftar").innerHTML=data.length?data.map(p=>`<div class="card"><div class="photo">${p.foto?`<img src="${escAttr(p.foto)}" alt="${escAttr(p.nama)}" onerror="this.parentElement.textContent='${esc(p.emoji||"📦")}'">`:esc(p.emoji||"📦")}</div><div class="info"><div class="small">${esc(p.kategori)} · Stok: ${p.stok}</div><h3>${esc(p.nama)}</h3><div class="price">${rupiah(p.harga)}</div><button class="add" ${p.stok<=0?'disabled':''} onclick="tambah(${p.id})">${p.stok<=0?'Stok Habis':'+ Keranjang'}</button></div></div>`).join(""):'<div class="empty">Produk tidak ditemukan.</div>';
-renderKeranjang();renderAdmin();
+renderKategori();
+
+let q=document.getElementById("search").value.toLowerCase();
+let data=produk.filter(p=>
+(aktif==="Semua"||p.kategori===aktif)&&
+p.nama.toLowerCase().includes(q)
+);
+
+document.getElementById("daftar").innerHTML=data.length?
+data.map(p=>`
+<div class="card">
+<div class="photo">
+${p.foto?
+`<img src="${esc(p.foto)}" alt="${esc(p.nama)}" onerror="this.style.display='none';this.parentElement.textContent='${esc(p.emoji||"📦")}';">`
+:esc(p.emoji||"📦")}
+</div>
+<div class="info">
+<div class="small">${esc(p.kategori)} · Stok: ${p.stok}</div>
+<h3>${esc(p.nama)}</h3>
+<div class="price">${rupiah(p.harga)}</div>
+<button class="add" ${p.stok<=0?'disabled':''} onclick="tambah(${p.id})">
+${p.stok<=0?'Stok Habis':'+ Keranjang'}
+</button>
+</div>
+</div>
+`).join("")
+:'<div class="empty">Produk tidak ditemukan.</div>';
+
+renderKeranjang();
 }
-function tambah(id){let p=produk.find(x=>x.id===id);if(!p||keranjang[id]>=p.stok){alert("Jumlah melebihi stok yang tersedia.");return}keranjang[id]=(keranjang[id]||0)+1;renderKeranjang()}
-function ubah(id,n){let p=produk.find(x=>x.id===id);keranjang[id]=(keranjang[id]||0)+n;if(keranjang[id]>p.stok){keranjang[id]=p.stok;alert("Jumlah dibatasi sesuai stok.")}if(keranjang[id]<=0)delete keranjang[id];renderKeranjang()}
-function renderKeranjang(){let ids=Object.keys(keranjang);let jumlah=ids.reduce((s,id)=>s+keranjang[id],0);let total=ids.reduce((s,id)=>{let p=produk.find(x=>x.id==id);return s+(p?p.harga*keranjang[id]:0)},0);document.getElementById("jumlah").textContent=jumlah;document.getElementById("total").textContent="Total: "+rupiah(total);
-document.getElementById("isiKeranjang").innerHTML=ids.length?ids.map(id=>{let p=produk.find(x=>x.id==id);if(!p)return "";return `<div class="cartitem"><div><b>${esc(p.nama)}</b><br>${rupiah(p.harga)} / item</div><div class="qty"><button onclick="ubah(${id},-1)">−</button> ${keranjang[id]} <button onclick="ubah(${id},1)">+</button></div></div>`}).join(""):"Keranjang masih kosong."}
-function pesanWA(){let ids=Object.keys(keranjang);if(!ids.length){alert("Keranjang masih kosong!");return}
-let nama=document.getElementById("nama").value.trim(),telepon=document.getElementById("telepon").value.trim(),alamat=document.getElementById("alamat").value.trim(),catatan=document.getElementById("catatan").value.trim();
-if(!nama||!telepon||!alamat){alert("Mohon isi nama, nomor HP dan alamat!");return}if(!/^62\d{8,15}$/.test(NOMOR_WA)){alert("Nomor WhatsApp admin belum diatur.");return}
-let total=0,pesan="*PESANAN ZAYYANmart*\\n\\nNama: "+nama+"\\nNomor HP: "+telepon+"\\nAlamat: "+alamat+"\\n\\n*DAFTAR BELANJA*\\n";
-ids.forEach(id=>{let p=produk.find(x=>x.id==id);if(!p)return;let sub=p.harga*keranjang[id];total+=sub;pesan+=p.nama+" x "+keranjang[id]+" = "+rupiah(sub)+"\\n"});
-pesan+="\\n*TOTAL PRODUK: "+rupiah(total)+"*\\nOngkir: Mohon konfirmasi admin.";if(catatan)pesan+="\\nCatatan: "+catatan;pesan+="\\n\\nMohon konfirmasi pesanan saya. Terima kasih.";window.open("https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent(pesan),"_blank")}
+
+function tambah(id){
+let p=produk.find(x=>x.id===id);
+if(!p||keranjang[id]>=p.stok){
+alert("Jumlah melebihi stok yang tersedia.");
+return;
+}
+keranjang[id]=(keranjang[id]||0)+1;
+renderKeranjang();
+}
+
+function ubah(id,n){
+let p=produk.find(x=>x.id===id);
+if(!p)return;
+keranjang[id]=(keranjang[id]||0)+n;
+
+if(keranjang[id]>p.stok){
+keranjang[id]=p.stok;
+alert("Jumlah dibatasi sesuai stok.");
+}
+
+if(keranjang[id]<=0)delete keranjang[id];
+renderKeranjang();
+}
+
+function renderKeranjang(){
+let ids=Object.keys(keranjang);
+let jumlah=ids.reduce((s,id)=>s+keranjang[id],0);
+let total=ids.reduce((s,id)=>{
+let p=produk.find(x=>x.id==id);
+return s+(p?p.harga*keranjang[id]:0);
+},0);
+
+document.getElementById("jumlah").textContent=jumlah;
+document.getElementById("total").textContent="Total: "+rupiah(total);
+
+document.getElementById("isiKeranjang").innerHTML=ids.length?
+ids.map(id=>{
+let p=produk.find(x=>x.id==id);
+if(!p)return "";
+return `
+<div class="cartitem">
+<div><b>${esc(p.nama)}</b><br>${rupiah(p.harga)} / item</div>
+<div class="qty">
+<button onclick="ubah(${id},-1)">−</button>
+${keranjang[id]}
+<button onclick="ubah(${id},1)">+</button>
+</div>
+</div>`;
+}).join("")
+:"Keranjang masih kosong.";
+}
+
+function pesanWA(){
+let ids=Object.keys(keranjang);
+
+if(!ids.length){
+alert("Keranjang masih kosong!");
+return;
+}
+
+let nama=document.getElementById("nama").value.trim();
+let telepon=document.getElementById("telepon").value.trim();
+let alamat=document.getElementById("alamat").value.trim();
+let catatan=document.getElementById("catatan").value.trim();
+
+if(!nama||!telepon||!alamat){
+alert("Mohon isi nama, nomor HP dan alamat!");
+return;
+}
+
+let total=0;
+let pesan="*PESANAN ZAYYANmart*\n\n";
+pesan+="Nama: "+nama+"\n";
+pesan+="Nomor HP: "+telepon+"\n";
+pesan+="Alamat: "+alamat+"\n\n";
+pesan+="*DAFTAR BELANJA*\n";
+
+ids.forEach(id=>{
+let p=produk.find(x=>x.id==id);
+if(!p)return;
+let sub=p.harga*keranjang[id];
+total+=sub;
+pesan+=p.nama+" x "+keranjang[id]+" = "+rupiah(sub)+"\n";
+});
+
+pesan+="\n*TOTAL PRODUK: "+rupiah(total)+"*";
+pesan+="\nOngkir: Mohon konfirmasi admin.";
+
+if(catatan)pesan+="\nCatatan: "+catatan;
+
+pesan+="\n\nMohon konfirmasi pesanan saya. Terima kasih.";
+
+window.open(
+"https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent(pesan),
+"_blank"
+);
+}
+
 document.getElementById("kontak").href="https://wa.me/"+NOMOR_WA;
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function escAttr(s){return esc(s)}
-function simpanProduk(){let nama=document.getElementById("pNama").value.trim(),harga=Number(document.getElementById("pHarga").value),kategori=document.getElementById("pKategori").value.trim(),stok=Number(document.getElementById("pStok").value),emoji=document.getElementById("pEmoji").value.trim()||"📦",foto=document.getElementById("pFoto").value.trim();
-if(!nama||!kategori||!Number.isFinite(harga)||harga<=0||!Number.isInteger(stok)||stok<0){alert("Isi nama, harga lebih dari 0, kategori, dan stok dengan benar.");return}
-if(foto&&!/^https:\/\/.+/i.test(foto)){alert("Alamat foto harus dimulai dengan https://");return}
-if(editId!==null){let p=produk.find(x=>x.id===editId);Object.assign(p,{nama,harga,kategori,stok,emoji,foto})}else{produk.push({id:produk.length?Math.max(...produk.map(p=>p.id))+1:1,nama,harga,kategori,stok,emoji,foto})}
-resetForm();render();alert("Produk tersimpan di halaman ini. Untuk menerbitkannya, tekan Download Website Terbaru lalu upload file hasil download ke GitHub.")
-}
-function editProduk(id){let p=produk.find(x=>x.id===id);if(!p)return;editId=id;document.getElementById("pNama").value=p.nama;document.getElementById("pHarga").value=p.harga;document.getElementById("pKategori").value=p.kategori;document.getElementById("pStok").value=p.stok;document.getElementById("pEmoji").value=p.emoji||"";document.getElementById("pFoto").value=p.foto||"";document.getElementById("formTitle").textContent="Edit Produk";document.getElementById("admin").scrollIntoView({behavior:"smooth"})}
-function hapusProduk(id){if(!confirm("Hapus produk ini?"))return;produk=produk.filter(p=>p.id!==id);delete keranjang[id];render()}
-function resetForm(){editId=null;["pNama","pHarga","pKategori","pStok","pEmoji","pFoto"].forEach(id=>document.getElementById(id).value="");document.getElementById("formTitle").textContent="Tambah Produk"}
-function renderAdmin(){let el=document.getElementById("adminList");if(!el)return;el.innerHTML=produk.map(p=>`<div class="product-row"><span><b>${esc(p.nama)}</b><br>${rupiah(p.harga)} · Stok ${p.stok}</span><span><button class="secondary" onclick="editProduk(${p.id})">Edit</button> <button class="danger" onclick="hapusProduk(${p.id})">Hapus</button></span></div>`).join("")}
-function unduhWebsite(){
-const serialized=JSON.stringify(produk,null,2);
-const output=htmlTemplate.replace(/let produk = \[[\s\S]*?\n\];/, "let produk = "+serialized+";");
-if(output===htmlTemplate){alert("Daftar produk tidak ditemukan pada template.");return}
-const blob=new Blob([output],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="index.html";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
-alert("File index.html terbaru sudah diunduh. Upload file ini ke repositori GitHub ZAYYANmart untuk mengganti file lama.")
-}
-const htmlTemplate = document.documentElement.outerHTML;
+
 render();
 </script>
-</body></html>
+</body>
+</html>
