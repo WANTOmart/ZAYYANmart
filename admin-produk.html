@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Produk - ZAYYANmart</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#111827;color:white;padding:17px}
+header h2{margin:0}
+header p{margin:6px 0 0;color:#cbd5e1}
+.container{max-width:950px;margin:auto;padding:16px}
+.box{background:white;padding:18px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 8px #0001}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+button{border:0;border-radius:8px;padding:12px;font-weight:bold;cursor:pointer}
+.primary{background:#0f766e;color:white}
+.danger{background:#dc2626;color:white}
+.secondary{background:#e2e8f0;color:#1e293b}
+.actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.actions button{flex:1}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#f1f5f9;padding:14px;border-radius:9px}
+.stat b{display:block;color:#0f766e;font-size:22px;margin-top:5px}
+#daftar{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+.photo{height:130px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:45px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.info{padding:11px}
+.info h4{margin:7px 0}
+.price{font-weight:bold;color:#dc2626}
+.small{font-size:12px;color:#64748b}
+.card-actions{display:flex;gap:6px;margin-top:10px}
+.card-actions button{flex:1;padding:9px;font-size:12px}
+.notice{background:#fffbeb;color:#92400e;padding:12px;border-radius:8px;font-size:13px;line-height:1.6}
+@media(min-width:650px){
+#daftar{grid-template-columns:repeat(4,1fr)}
+.stats{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🛍️ ZAYYANmart</h2>
+<p>Panel Pengelolaan Produk Admin</p>
+</header>
+
+<main class="container">
+
+<div class="box">
+<h3>📊 Ringkasan Produk</h3>
+<div class="stats">
+<div class="stat">Jumlah Produk<b id="jumlah">0</b></div>
+<div class="stat">Total Stok<b id="stokTotal">0</b></div>
+<div class="stat">Kategori<b id="kategoriTotal">0</b></div>
+</div>
+</div>
+
+<div class="box">
+<h3 id="judul">➕ Tambah Produk</h3>
+
+<form id="formProduk">
+<input type="hidden" id="id">
+
+<label>Nama Produk</label>
+<input id="nama" required placeholder="Nama barang">
+
+<label>Kategori</label>
+<select id="kategori" required>
+<option value="">Pilih kategori</option>
+<option>Elektronik</option>
+<option>Otomotif</option>
+<option>Fashion</option>
+<option>Rumah Tangga</option>
+<option>Aksesori</option>
+<option>Makanan</option>
+<option>Minuman</option>
+<option>Kesehatan</option>
+<option>Lainnya</option>
+</select>
+
+<label>Harga (Rp)</label>
+<input id="harga" type="number" min="0" required>
+
+<label>Stok</label>
+<input id="stok" type="number" min="0" required>
+
+<label>Emoji Produk</label>
+<input id="emoji" value="📦" maxlength="8">
+
+<label>URL Foto Produk</label>
+<input id="foto" type="url" placeholder="https://alamat-foto.jpg">
+
+<div class="actions">
+<button class="primary" type="submit" id="btnSimpan">SIMPAN PRODUK</button>
+<button class="secondary" type="button" onclick="resetForm()">RESET</button>
+</div>
+</form>
+</div>
+
+<div class="box">
+<h3>📦 Daftar Produk</h3>
+<input id="cari" placeholder="Cari nama produk..." oninput="render()">
+<div id="daftar" style="margin-top:15px">
+Memuat produk...
+</div>
+</div>
+
+<div class="box">
+<div class="notice">
+Database online Firebase akan menyimpan produk untuk ditampilkan kepada semua pembeli. Pastikan akun admin sudah login dan aturan keamanan Firestore sudah dipasang.
+</div>
+<div class="actions">
+<button class="secondary" onclick="location.href='index.html'">← KEMBALI KE TOKO</button>
+<button class="danger" onclick="logout()">KELUAR ADMIN</button>
+</div>
+</div>
+
+</main>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+import { getFirestore, collection, addDoc, getDocs,
+doc, updateDoc, deleteDoc, query, orderBy }
+from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+import { getAuth, onAuthStateChanged, signOut }
+from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+/* ISI KONFIGURASI FIREBASE SETELAH PROYEK DIBUAT */
+const firebaseConfig = {
+ apiKey: "ISI_API_KEY",
+ authDomain: "ISI_AUTH_DOMAIN",
+ projectId: "ISI_PROJECT_ID",
+ storageBucket: "ISI_STORAGE_BUCKET",
+ messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+ appId: "ISI_APP_ID"
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const auth=getAuth(app);
+
+const produkRef=collection(db,"produk");
+let produk=[];
+let siap=false;
+
+const rupiah=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  alert("Silakan login sebagai admin terlebih dahulu.");
+  location.replace("admin-login.html");
+  return;
+ }
+ siap=true;
+ await muatProduk();
+});
+
+async function muatProduk(){
+ try{
+  const snap=await getDocs(query(produkRef,orderBy("createdAt","desc")));
+  produk=snap.docs.map(d=>({id:d.id,...d.data()}));
+  render();
+ }catch(e){
+  document.getElementById("daftar").textContent=
+  "Gagal memuat data. Periksa konfigurasi dan aturan keamanan Firestore.";
+ }
+}
+
+window.render=function(){
+ const q=document.getElementById("cari").value.toLowerCase();
+ const data=produk.filter(p=>(p.nama||"").toLowerCase().includes(q));
+
+ document.getElementById("jumlah").textContent=produk.length;
+ document.getElementById("stokTotal").textContent=
+ produk.reduce((s,p)=>s+Number(p.stok||0),0);
+ document.getElementById("kategoriTotal").textContent=
+ new Set(produk.map(p=>p.kategori)).size;
+
+ document.getElementById("daftar").innerHTML=data.length?
+ data.map(p=>`
+ <div class="card">
+  <div class="photo">
+   ${p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nama)}">`:esc(p.emoji||"📦")}
+  </div>
+  <div class="info">
+   <div class="small">${esc(p.kategori)}</div>
+   <h4>${esc(p.nama)}</h4>
+   <p class="price">${rupiah(p.harga)}</p>
+   <div class="small">Stok: ${Number(p.stok||0)}</div>
+   <div class="card-actions">
+    <button class="primary" onclick="editProduk('${p.id}')">EDIT</button>
+    <button class="danger" onclick="hapusProduk('${p.id}')">HAPUS</button>
+   </div>
+  </div>
+ </div>`).join("")
+ :'<p>Belum ada produk.</p>';
+};
+
+document.getElementById("formProduk").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!siap)return alert("Login admin belum siap.");
+
+ const id=document.getElementById("id").value;
+ const data={
+  nama:document.getElementById("nama").value.trim(),
+  kategori:document.getElementById("kategori").value,
+  harga:Number(document.getElementById("harga").value),
+  stok:Number(document.getElementById("stok").value),
+  emoji:document.getElementById("emoji").value.trim()||"📦",
+  foto:document.getElementById("foto").value.trim(),
+  createdAt:new Date().toISOString()
+ };
+
+ if(!data.nama||data.harga<0||data.stok<0)return;
+
+ const btn=document.getElementById("btnSimpan");
+ btn.disabled=true;
+ btn.textContent="MENYIMPAN...";
+
+ try{
+  if(id){
+   delete data.createdAt;
+   await updateDoc(doc(db,"produk",id),data);
+   alert("Produk berhasil diperbarui.");
+  }else{
+   await addDoc(produkRef,data);
+   alert("Produk berhasil ditambahkan.");
+  }
+  resetForm();
+  await muatProduk();
+ }catch(err){
+  alert("Gagal menyimpan. Periksa login dan aturan Firestore.");
+ }finally{
+  btn.disabled=false;
+  btn.textContent="SIMPAN PRODUK";
+ }
+});
+
+window.editProduk=function(id){
+ const p=produk.find(x=>x.id===id);
+ if(!p)return;
+ document.getElementById("id").value=p.id;
+ document.getElementById("nama").value=p.nama||"";
+ document.getElementById("kategori").value=p.kategori||"";
+ document.getElementById("harga").value=p.harga||0;
+ document.getElementById("stok").value=p.stok||0;
+ document.getElementById("emoji").value=p.emoji||"📦";
+ document.getElementById("foto").value=p.foto||"";
+ document.getElementById("judul").textContent="✏️ Edit Produk";
+ document.getElementById("btnSimpan").textContent="SIMPAN PERUBAHAN";
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.hapusProduk=async function(id){
+ const p=produk.find(x=>x.id===id);
+ if(!p||!confirm("Hapus produk "+p.nama+"?"))return;
+ try{
+  await deleteDoc(doc(db,"produk",id));
+  await muatProduk();
+  alert("Produk berhasil dihapus.");
+ }catch(e){
+  alert("Gagal menghapus produk.");
+ }
+};
+
+window.resetForm=function(){
+ document.getElementById("formProduk").reset();
+ document.getElementById("id").value="";
+ document.getElementById("emoji").value="📦";
+ document.getElementById("judul").textContent="➕ Tambah Produk";
+ document.getElementById("btnSimpan").textContent="SIMPAN PRODUK";
+};
+
+window.logout=async function(){
+ if(confirm("Keluar dari akun admin?")){
+  await signOut(auth);
+  location.href="admin-login.html";
+ }
+};
+</script>
+</body>
+</html>
