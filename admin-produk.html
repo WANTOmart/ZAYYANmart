@@ -1,36 +1,79 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin Produk ZAYYANmart</title><style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f1f5f9;color:#1f2937;margin:0;padding:16px}
-main{max-width:760px;margin:auto;background:white;padding:18px;border-radius:14px;box-shadow:0 2px 12px #0001}
-h1{margin-top:0}.note{background:#fff7ed;padding:12px;border-radius:8px;line-height:1.5;font-size:14px}
-input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
-button{padding:11px 14px;border:0;border-radius:8px;background:#15803d;color:white;font-weight:bold;margin:4px;cursor:pointer}
-.secondary{background:#334155}.danger{background:#dc2626}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #e5e7eb;padding:10px 0}
-.row span{font-size:14px;line-height:1.5}.muted{font-size:13px;color:#64748b}
-</style></head><body><main><h1>🔧 Admin Produk ZAYYANmart</h1>
-<p class="note"><b>Halaman ini hanya untuk pemilik toko.</b> Simpan file ini di HP dan jangan unggah ke GitHub. Halaman ini bekerja secara lokal: pilih file katalog <code>index.html</code>, kelola produk, lalu unduh katalog yang sudah diperbarui. File katalog hasil unduhan yang diunggah ke GitHub.</p>
-<h3>1. Buka katalog yang sedang dipakai</h3><input type="file" id="file" accept=".html,text/html"><p class="muted">Pilih file index.html ZAYYANmart dari HP. Jika baru pertama kali, gunakan file katalog awal yang disediakan bersama halaman ini.</p>
-<h3>2. Tambah / edit produk</h3><input id="nama" placeholder="Nama barang"><input id="harga" type="number" min="1" placeholder="Harga, contoh 50000"><input id="kategori" placeholder="Kategori, contoh Elektronik"><input id="stok" type="number" min="0" placeholder="Stok"><input id="emoji" placeholder="Emoji, contoh 📦"><input id="foto" type="url" placeholder="URL foto publik (opsional, https://...)">
-<button onclick="save()">Simpan Produk</button><button class="secondary" onclick="clearForm()">Bersihkan</button>
-<h3>3. Daftar produk</h3><div id="list" class="muted">Pilih file katalog terlebih dahulu.</div>
-<h3>4. Simpan katalog terbaru</h3><button onclick="download()">⬇ Unduh index.html terbaru</button>
-<p class="muted">Setelah mengunduh, unggah file index.html terbaru ke repositori GitHub dan pilih Commit changes. Pembeli hanya melihat katalog, bukan halaman admin.</p>
-</main><script>
-let products=[],sourceHTML="",edit=null;
-const $=id=>document.getElementById(id);
-$("file").addEventListener("change",async e=>{let f=e.target.files[0];if(!f)return;sourceHTML=await f.text();let m=sourceHTML.match(/<script\\s+id=["']product-data["']\\s+type=["']application\\/json["']>([\\s\\S]*?)<\\/script>/i);
-if(!m){alert("File ini belum memakai format katalog ZAYYANmart terbaru. Gunakan index.html katalog yang disediakan bersama admin.");sourceHTML="";return}
-try{products=JSON.parse(m[1]);draw();alert("Katalog berhasil dibuka.")}catch(err){alert("Data produk tidak bisa dibaca.")}});
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function save(){let nama=$("nama").value.trim(),harga=Number($("harga").value),kategori=$("kategori").value.trim(),stok=Number($("stok").value),emoji=$("emoji").value.trim()||"📦",foto=$("foto").value.trim();
-if(!sourceHTML){alert("Pilih file index.html terlebih dahulu.");return}if(!nama||!kategori||!Number.isFinite(harga)||harga<=0||!Number.isInteger(stok)||stok<0){alert("Lengkapi nama, harga, kategori dan stok dengan benar.");return}if(foto&&!/^https:\\/\\/.+/i.test(foto)){alert("URL foto harus dimulai https://");return}
-let p={id:edit??(products.length?Math.max(...products.map(x=>Number(x.id)||0))+1:1),nama,harga,kategori,emoji,stok,foto};
-if(edit!==null){let i=products.findIndex(x=>x.id===edit);if(i>=0)products[i]=p}else products.push(p);clearForm();draw();alert("Produk tersimpan di daftar admin. Unduh katalog terbaru untuk menerbitkannya.") }
-function editItem(id){let p=products.find(x=>x.id===id);if(!p)return;edit=id;$("nama").value=p.nama;$("harga").value=p.harga;$("kategori").value=p.kategori;$("stok").value=p.stok;$("emoji").value=p.emoji||"";$("foto").value=p.foto||"";window.scrollTo({top:0,behavior:"smooth"})}
-function removeItem(id){if(!confirm("Hapus produk ini?"))return;products=products.filter(x=>x.id!==id);draw()}
-function clearForm(){edit=null;["nama","harga","kategori","stok","emoji","foto"].forEach(id=>$(id).value="")}
-function draw(){$("list").innerHTML=products.length?products.map(p=>`<div class="row"><span><b>${safe(p.nama)}</b><br>Rp${Number(p.harga).toLocaleString("id-ID")} · ${safe(p.kategori)} · Stok ${p.stok}</span><span><button class="secondary" onclick="editItem(${p.id})">Edit</button><button class="danger" onclick="removeItem(${p.id})">Hapus</button></span></div>`).join(""):"Belum ada produk."}
-function download(){if(!sourceHTML){alert("Pilih file index.html terlebih dahulu.");return}let marker=/<script\\s+id=["']product-data["']\\s+type=["']application\\/json["']>[\\s\\S]*?<\\/script>/i;if(!marker.test(sourceHTML)){alert("Bagian data produk tidak ditemukan.");return}
-let updated=sourceHTML.replace(marker,`<script id="product-data" type="application/json">${JSON.stringify(products,null,2).replace(/</g,"\\\\u003c")}</script>`);
-let blob=new Blob([updated],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="index.html";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);alert("Katalog terbaru diunduh. Sekarang unggah index.html ini ke GitHub untuk memperbarui toko.") }
-</script></body></html>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login Admin - ZAYYANmart</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+.login{
+ background:white;
+ width:100%;
+ max-width:380px;
+ padding:28px;
+ border-radius:15px;
+ box-shadow:0 5px 25px #0002;
+}
+h1{text-align:center;color:#0f766e}
+p{text-align:center;color:#64748b}
+label{display:block;margin:18px 0 7px;font-weight:bold}
+input{
+ width:100%;
+ padding:13px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ font-size:16px;
+}
+button{
+ width:100%;
+ padding:14px;
+ margin-top:22px;
+ border:0;
+ border-radius:8px;
+ background:#0f766e;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+}
+a{display:block;text-align:center;margin-top:20px;color:#0f766e;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="login">
+ <h1>ZAYYANmart</h1>
+ <p>LOGIN KHUSUS ADMIN</p>
+
+ <form id="loginForm">
+  <label>Email Admin</label>
+  <input type="email" id="email" placeholder="Email admin" required>
+
+  <label>Password</label>
+  <input type="password" id="password" placeholder="Password admin" required>
+
+  <button type="submit">MASUK ADMIN</button>
+ </form>
+
+ <div id="pesan" style="text-align:center;margin-top:15px;color:red"></div>
+
+ <a href="index.html">← Kembali ke Toko</a>
+</div>
+<script>
+document.getElementById("loginForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ document.getElementById("pesan").textContent=
+ "Login belum diaktifkan. Menunggu koneksi database Supabase.";
+});
+</script>
+</body>
+</html>
